@@ -1,8 +1,11 @@
 require("options")
-require("keymaps")
+
 require("config.lazy")
 
--- Diagnostics display
+require("config.theme").load()
+
+require('keybinds')
+
 vim.diagnostic.config({
     virtual_text = {
         prefix = "●",
@@ -12,3 +15,4 @@ vim.diagnostic.config({
     severity_sort = true,
     underline = true,
 })
+
