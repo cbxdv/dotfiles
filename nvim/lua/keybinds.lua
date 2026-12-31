@@ -128,3 +128,17 @@ map('n', '<leader>r', function()
     end
     vim.api.nvim_echo({ { '' } }, false, {})
 end, { desc = 'Resize split' })
+
+map('n', '<leader>db', require('dap').toggle_breakpoint, { desc = 'DAP: Set Breakpoint' })
+map('n', '<leader>dB', require('dap').clear_breakpoints, { desc = 'DAP: Clear Breakpoints' })
+map('n', '<leader>dc', require('dap').continue, { desc = 'DAP: Continue' })
+map('n', '<leader>di', require('dap').step_into, { desc = 'DAP: Step Into' })
+map('n', '<leader>do', require('dap').step_over, { desc = 'DAP: Step Over' })
+map('n', '<leader>dO', require('dap').step_out, { desc = 'DAP: Step Out' } )
+map('n', '<leader>dq', require('dap').terminate, { desc = 'DAP: Terminate' })
+
+map('n', '<leader>du', function() require('dapui').toggle() end, { desc = 'DAPUI' })
+map({ 'n', 'x' }, '<leader>de', function() require('dapui').eval() end, { desc = 'Evaluate' })
+
+-- map('n', '<leader>dv', function() require('dap-view').toggle() end, { desc = 'DAPView' })
+-- map({ 'n', 'x' }, '<leader>de', function() require('dap-view').hover() end, { desc = 'Evaluate' })
